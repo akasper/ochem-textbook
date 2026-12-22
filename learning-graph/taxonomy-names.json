@@ -1,0 +1,14 @@
+{
+  "FOUND": "Matter & Atomic Foundations (AP Unit 1)",
+  "BOND": "Chemical Bonding & Resonance (AP Unit 2)",
+  "SHAPE": "3D Geometry, Hybridization & IMFs (AP Units 2–3)",
+  "ENERG": "Thermodynamics, Kinetics & Equilibrium (AP Units 5–7, 9)",
+  "ACID": "Acid-Base Chemistry & pKa (AP Unit 8)",
+  "FUNC": "Functional Groups, Naming & Alkanes",
+  "STEREO": "Stereochemistry & Chirality",
+  "MECH": "Curved Arrows, Mechanisms, Substitution & Elimination",
+  "ADD": "Alkenes, Alkynes, Alcohols & Ethers",
+  "AROM": "Conjugation & Aromaticity",
+  "CARB": "Carbonyl Chemistry & Enolates",
+  "SPEC": "Spectroscopy, Biomolecules & Retrosynthesis"
+}

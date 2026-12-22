@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Functional Group SMILES Gallery</title>
+<script src="https://cdn.jsdelivr.net/npm/smiles-drawer@1.2.0/dist/smiles-drawer.min.js"></script>
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 16px; background: #f8fafc; color: #1e293b; }
+  .wrap { max-width: 760px; margin: 0 auto; background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 16px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  button { padding: 6px 10px; border: 1px solid #0d9488; background: #fff; color: #0f766e; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.85rem; }
+  button.active, button:hover { background: #0d9488; color: #fff; }
+  .row { display: grid; grid-template-columns: 280px 1fr; gap: 16px; align-items: center; }
+  @media (max-width: 620px) { .row { grid-template-columns: 1fr; } }
+  canvas { border: 1px solid #e2e8f0; border-radius: 8px; display: block; margin: 0 auto; }
+  input { width: 100%; padding: 8px; border: 1px solid #94a3b8; border-radius: 6px; font-family: monospace; margin-top: 6px; box-sizing: border-box; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h3 style="margin-top:0">Interactive Functional Group Explorer (SmilesDrawer)</h3>
+  <div class="btns" id="btns"></div>
+  <div class="row">
+    <canvas id="mol" width="260" height="220"></canvas>
+    <div>
+      <h4 id="fgTitle" style="margin:0 0 6px"></h4>
+      <p id="fgDesc" style="margin:0 0 10px; font-size:0.94rem"></p>
+      <label><strong>Try editing the SMILES string live:</strong></label>
+      <input id="smilesIn" value="CCO" />
+      <div id="err" style="color:#dc2626; font-size:0.85rem; margin-top:4px"></div>
+    </div>
+  </div>
+</div>
+<script>
+const fgs = [
+  { name:"Alkane (Butane)", smiles:"CCCC", desc:"Only C–C and C–H single bonds (sp³). Nonpolar and relatively unreactive—the carbon skeleton." },
+  { name:"Alkene (2-Butene)", smiles:"CC=CC", desc:"Contains a C=C double bond (1 σ + 1 π). The electron-rich π bond undergoes addition reactions." },
+  { name:"Alkyne (2-Butyne)", smiles:"CC#CC", desc:"Contains a linear C≡C triple bond (1 σ + 2 π, sp hybridized, 180°)." },
+  { name:"Aromatic (Benzene)", smiles:"c1ccccc1", desc:"6-carbon conjugated ring with 6 delocalized π electrons—exceptionally stable." },
+  { name:"Alcohol (Ethanol)", smiles:"CCO", desc:"Contains –OH (hydroxyl group). Forms strong hydrogen bonds, raising boiling point and water solubility." },
+  { name:"Ether (Diethyl ether)", smiles:"CCOCC", desc:"Oxygen bonded to two carbons (R–O–R'). Polar aprotic solvent; cannot donate H-bonds to itself." },
+  { name:"Aldehyde (Propanal)", smiles:"CCC=O", desc:"Terminal carbonyl (C=O bonded to at least one H). Very electrophilic carbonyl carbon." },
+  { name:"Ketone (Acetone)", smiles:"CC(=O)C", desc:"Internal carbonyl (C=O flanked by two carbons). Common solvent and key synthetic building block." },
+  { name:"Carboxylic Acid (Acetic Acid)", smiles:"CC(=O)O", desc:"Contains –COOH. Acidic (pKₐ ≈ 4.8) because its conjugate base is resonance-stabilized." },
+  { name:"Ester (Ethyl Acetate)", smiles:"CCOC(=O)C", desc:"Derived from carboxylic acid + alcohol. Responsible for many fruity aromas!" },
+  { name:"Amine (Ethylamine)", smiles:"CCN", desc:"Nitrogen with a lone pair. Acts as both a base and a nucleophile." },
+  { name:"Amide (Acetamide)", smiles:"CC(=O)N", desc:"The peptide bond that links amino acids into proteins! Very stable due to resonance." }
+];
+const drawer = new SmilesDrawer.Drawer({ width: 260, height: 220 });
+const input = document.getElementById("smilesIn");
+const btns = document.getElementById("btns");
+function render(s) {
+  document.getElementById("err").textContent = "";
+  SmilesDrawer.parse(s, tree => drawer.draw(tree, "mol", "light", false), err => {
+    document.getElementById("err").textContent = "Invalid SMILES syntax — keep typing!";
+  });
+}
+function pick(fg, idx) {
+  document.getElementById("fgTitle").textContent = fg.name;
+  document.getElementById("fgDesc").textContent = fg.desc;
+  input.value = fg.smiles;
+  document.querySelectorAll("#btns button").forEach((b,i) => b.classList.toggle("active", i===idx));
+  render(fg.smiles);
+}
+fgs.forEach((fg, i) => {
+  const b = document.createElement("button");
+  b.textContent = fg.name.split(" (")[0];
+  b.onclick = () => pick(fg, i);
+  btns.appendChild(b);
+});
+input.addEventListener("input", () => render(input.value.trim()));
+pick(fgs[4], 4);
+</script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>VSEPR & Hybridization Explorer</title>
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 16px; background: #f8fafc; color: #1e293b; }
+  .wrap { max-width: 760px; margin: 0 auto; display: grid; grid-template-columns: 310px 1fr; gap: 18px; align-items: center; }
+  @media (max-width: 680px) { .wrap { grid-template-columns: 1fr; } }
+  canvas { background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; display: block; margin: 0 auto; }
+  .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 16px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  button { padding: 6px 10px; border: 1px solid #3949ab; background: #fff; color: #3949ab; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.85rem; }
+  button.active, button:hover { background: #3949ab; color: #fff; }
+  .stat { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #f1f5f9; font-size: 0.92rem; }
+  .note { margin-top: 10px; padding: 10px; background: #eef2ff; border-left: 4px solid #3949ab; border-radius: 4px; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <canvas id="c" width="300" height="300"></canvas>
+  <div class="card">
+    <h3 style="margin-top:0">Choose Bonding Pattern</h3>
+    <div class="btns" id="btns"></div>
+    <div class="stat"><span>Steric Number</span><strong id="sn"></strong></div>
+    <div class="stat"><span>Hybridization</span><strong id="hyb"></strong></div>
+    <div class="stat"><span>Molecular Shape</span><strong id="shape"></strong></div>
+    <div class="stat"><span>Ideal Bond Angle</span><strong id="angle"></strong></div>
+    <div class="stat"><span>Example Molecule</span><strong id="ex"></strong></div>
+    <div class="note" id="note"></div>
+  </div>
+</div>
+<script>
+const presets = [
+  { id:"sp3-0", label:"4 bonds, 0 LP (CH₄)", sn:4, hyb:"sp³", shape:"Tetrahedral", angle:"109.5°", ex:"Methane (CH₄)", note:"Four single (σ) bonds repel equally in 3D space—pointing to the corners of a tetrahedron. Every alkane carbon is sp³ tetrahedral.", pts:[[0,-90],[-80,45],[80,45],[0,15]], lps:[], center:"C", atoms:["H","H","H","H"] },
+  { id:"sp3-1", label:"3 bonds, 1 LP (NH₃)", sn:4, hyb:"sp³", shape:"Trigonal Pyramidal", angle:"107°", ex:"Ammonia (NH₃)", note:"Still steric number 4 (sp³), but the lone pair takes up more space than a bond—squeezing the H–N–H angle slightly from 109.5° to 107°.", pts:[[-75,45],[75,45],[0,65]], lps:[[0,-80]], center:"N", atoms:["H","H","H"] },
+  { id:"sp3-2", label:"2 bonds, 2 LP (H₂O)", sn:4, hyb:"sp³", shape:"Bent", angle:"104.5°", ex:"Water (H₂O) / Alcohols", note:"Two lone pairs compress the H–O–H bond angle to 104.5°. Because the molecule is bent, the polar O–H dipoles do not cancel—making water strongly polar!", pts:[[-75,55],[75,55]], lps:[[-55,-65],[55,-65]], center:"O", atoms:["H","H"] },
+  { id:"sp2-0", label:"3 domains, 0 LP (C=O)", sn:3, hyb:"sp²", shape:"Trigonal Planar", angle:"120°", ex:"Formaldehyde (CH₂=O) / Alkenes", note:"Three electron domains lie flat in a single plane at 120°. The unhybridized p orbital forms the π bond above and below the plane.", pts:[[0,-90],[-78,50],[78,50]], lps:[], center:"C", atoms:["O","H","H"], dbl:0 },
+  { id:"sp-0", label:"2 domains, 0 LP (C≡C)", sn:2, hyb:"sp", shape:"Linear", angle:"180°", ex:"Acetylene (HC≡CH) / CO₂", note:"Two electron domains point directly opposite each other (180°). Two unhybridized p orbitals form two perpendicular π bonds in an alkyne.", pts:[[-95,0],[95,0]], lps:[], center:"C", atoms:["C","H"], trp:0 }
+];
+const ctx = document.getElementById("c").getContext("2d");
+const btns = document.getElementById("btns");
+function draw(p) {
+  ctx.clearRect(0,0,300,300);
+  const cx=150, cy=150;
+  // Bonds
+  p.pts.forEach((pt, idx) => {
+    const x = cx + pt[0], y = cy + pt[1];
+    ctx.strokeStyle = "#334155"; ctx.lineWidth = 4;
+    if (p.dbl === idx) {
+      ctx.beginPath(); ctx.moveTo(cx-4, cy); ctx.lineTo(x-4, y); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx+4, cy); ctx.lineTo(x+4, y); ctx.stroke();
+    } else if (p.trp === idx) {
+      [-6,0,6].forEach(off => { ctx.beginPath(); ctx.moveTo(cx, cy+off); ctx.lineTo(x, y+off); ctx.stroke(); });
+    } else {
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(x, y); ctx.stroke();
+    }
+    ctx.fillStyle = p.atoms[idx]==="O" ? "#dc2626" : (p.atoms[idx]==="C" ? "#334155" : "#0284c7");
+    ctx.beginPath(); ctx.arc(x, y, 18, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = "#fff"; ctx.font = "bold 14px system-ui"; ctx.textAlign="center"; ctx.textBaseline="middle";
+    ctx.fillText(p.atoms[idx], x, y);
+  });
+  // Lone pairs
+  p.lps.forEach(lp => {
+    const x = cx + lp[0], y = cy + lp[1];
+    ctx.fillStyle = "rgba(234,88,12,0.18)"; ctx.strokeStyle = "#ea580c"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(x, y, 20, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#ea580c";
+    ctx.beginPath(); ctx.arc(x-5, y, 3.5, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(x+5, y, 3.5, 0, Math.PI*2); ctx.fill();
+  });
+  // Center atom
+  ctx.fillStyle = "#3949ab";
+  ctx.beginPath(); ctx.arc(cx, cy, 24, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = "#fff"; ctx.font = "bold 18px system-ui"; ctx.textAlign="center"; ctx.textBaseline="middle";
+  ctx.fillText(p.center, cx, cy);
+}
+function select(p) {
+  document.getElementById("sn").textContent = p.sn;
+  document.getElementById("hyb").textContent = p.hyb;
+  document.getElementById("shape").textContent = p.shape;
+  document.getElementById("angle").textContent = p.angle;
+  document.getElementById("ex").textContent = p.ex;
+  document.getElementById("note").textContent = p.note;
+  document.querySelectorAll("#btns button").forEach(b => b.classList.toggle("active", b.dataset.id === p.id));
+  draw(p);
+}
+presets.forEach(p => {
+  const b = document.createElement("button");
+  b.textContent = p.label; b.dataset.id = p.id;
+  b.onclick = () => select(p);
+  btns.appendChild(b);
+});
+select(presets[0]);
+</script>
+</body>
+</html>
