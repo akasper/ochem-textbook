@@ -1,0 +1,50 @@
+/* Custom styles for Organic Chemistry from Scratch (aligned with dmccreary/chemistry) */
+.iframe-container {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  margin: 1rem 0;
+}
+
+iframe.microsim {
+  width: 100%;
+  border: 2px solid #009688;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+/* Uppercase A, B, C, D quiz answer lists */
+.upper-alpha ol {
+  list-style-type: upper-alpha;
+}
+
+/* Molecule card grid */
+.mol-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.mol-card {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 0.75rem;
+  text-align: center;
+  background: #fafafa;
+}
+
+.mol-card canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+.mol-card .mol-name {
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.mol-card .mol-meta {
+  font-size: 0.85rem;
+  color: #555;
+}

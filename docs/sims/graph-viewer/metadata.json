@@ -1,0 +1,6 @@
+{
+  "title": "Organic Chemistry Learning Graph Viewer",
+  "description": "Interactive vis-network explorer of all 136 concepts and 310 prerequisite dependencies.",
+  "library": "vis-network",
+  "chapter": "All Chapters"
+}

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SN1 / SN2 / E1 / E2 Mechanism Decision Lab</title>
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 16px; background: #f8fafc; color: #1e293b; }
+  .wrap { max-width: 760px; margin: 0 auto; background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 16px; }
+  .controls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+  @media (max-width: 640px) { .controls { grid-template-columns: 1fr; } }
+  select { width: 100%; padding: 7px; border-radius: 6px; border: 1px solid #94a3b8; }
+  .out { display: grid; grid-template-columns: 280px 1fr; gap: 16px; align-items: center; }
+  @media (max-width: 640px) { .out { grid-template-columns: 1fr; } }
+  canvas { border: 1px solid #e2e8f0; border-radius: 8px; background: #fafafa; display: block; margin: 0 auto; }
+  .badge { display: inline-block; padding: 4px 12px; border-radius: 999px; font-weight: 800; color: #fff; background: #ea580c; font-size: 1.05rem; }
+  .meta { margin-top: 10px; font-size: 0.92rem; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h3 style="margin-top:0">Substitution vs. Elimination (Sₙ2 / Sₙ1 / E2 / E1) Decision Lab</h3>
+  <div class="controls">
+    <div>
+      <label><strong>1. Alkyl Halide Substrate</strong></label>
+      <select id="sub">
+        <option value="1">Primary (1°, e.g. CH₃CH₂Br)</option>
+        <option value="2">Secondary (2°, e.g. 2-bromopropane)</option>
+        <option value="3">Tertiary (3°, e.g. tert-butyl bromide)</option>
+      </select>
+    </div>
+    <div>
+      <label><strong>2. Reagent (Nucleophile / Base)</strong></label>
+      <select id="reag">
+        <option value="nu">Strong Nucleophile / Weak Base (I⁻, CN⁻, RS⁻)</option>
+        <option value="both">Strong Nucleophile / Strong Base (HO⁻, EtO⁻)</option>
+        <option value="bulky">Strong Bulky Base (t-BuO⁻)</option>
+        <option value="weak">Weak Nucleophile / Weak Base (H₂O, EtOH)</option>
+      </select>
+    </div>
+    <div>
+      <label><strong>3. Solvent</strong></label>
+      <select id="solv">
+        <option value="aprotic">Polar Aprotic (DMSO, Acetone, DMF)</option>
+        <option value="protic">Polar Protic (H₂O, EtOH, MeOH)</option>
+      </select>
+    </div>
+  </div>
+  <div class="out">
+    <canvas id="ec" width="270" height="200"></canvas>
+    <div>
+      <span class="badge" id="mech"></span>
+      <div class="meta" id="meta"></div>
+    </div>
+  </div>
+</div>
+<script>
+const ctx = document.getElementById("ec").getContext("2d");
+function drawDiagram(steps, label) {
+  ctx.clearRect(0,0,270,200);
+  ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(30,20); ctx.lineTo(30,175); ctx.lineTo(255,175); ctx.stroke();
+  ctx.fillStyle = "#475569"; ctx.font = "11px system-ui";
+  ctx.fillText("Energy", 6, 14); ctx.fillText("Reaction Progress →", 130, 192);
+  ctx.strokeStyle = "#0d9488"; ctx.lineWidth = 3;
+  ctx.beginPath();
+  if (steps === 1) {
+    ctx.moveTo(40, 120);
+    ctx.bezierCurveTo(95, 120, 110, 35, 145, 35);
+    ctx.bezierCurveTo(180, 35, 195, 150, 245, 150);
+    ctx.stroke();
+    ctx.fillStyle = "#ea580c"; ctx.fillText("1 Transition State (Concerted)", 70, 25);
+  } else {
+    ctx.moveTo(40, 120);
+    ctx.bezierCurveTo(75, 120, 85, 35, 110, 35);
+    ctx.bezierCurveTo(130, 35, 135, 95, 150, 95);
+    ctx.bezierCurveTo(165, 95, 175, 65, 190, 65);
+    ctx.bezierCurveTo(210, 65, 215, 150, 245, 150);
+    ctx.stroke();
+    ctx.fillStyle = "#ea580c"; ctx.fillText("Carbocation Intermediate", 105, 113);
+    ctx.fillText("2-Step (Rate = k[RX])", 75, 25);
+  }
+}
+function update() {
+  const s = document.getElementById("sub").value;
+  const r = document.getElementById("reag").value;
+  const sv = document.getElementById("solv").value;
+  let mech = "", steps = 1, rate = "", stereo = "", why = "";
+  if (r === "bulky") {
+    mech = "E2 (Hofmann Alkene)"; steps = 1; rate = "k[RX][Base]"; stereo = "Anti-periplanar H & LG";
+    why = "Bulky t-BuO⁻ is too sterically hindered for backside Sₙ2 attack—it plucks the most accessible β-hydrogen to give the less substituted (Hofmann) alkene.";
+  } else if (s === "1") {
+    if (r === "weak") { mech = "Very Slow / No Reaction"; steps = 1; rate = "Negligible"; stereo = "—"; why = "Primary carbocations are too unstable for Sₙ1/E1, and weak nucleophiles react too slowly by Sₙ2."; }
+    else { mech = "Sₙ2 Major"; steps = 1; rate = "k[RX][Nu]"; stereo = "Walden inversion (100%)"; why = "Unhindered 1° carbon allows fast backside attack. Polar aprotic solvents accelerate Sₙ2 even further."; }
+  } else if (s === "2") {
+    if (r === "nu") { mech = "Sₙ2 Major"; steps = 1; rate = "k[RX][Nu]"; stereo = "Walden inversion (100%)"; why = "Strong nucleophile + weak base favors concerted Sₙ2 substitution over elimination, especially in polar aprotic solvent."; }
+    else if (r === "both") { mech = "E2 Major (with minor Sₙ2)"; steps = 1; rate = "k[RX][Base]"; stereo = "Anti-periplanar; Zaitsev alkene"; why = "On a hindered 2° carbon, a strong base like HO⁻/EtO⁻ favors E2 elimination over backside substitution."; }
+    else { mech = "Sₙ1 + E1 (slow)"; steps = 2; rate = "k[RX]"; stereo = "Racemization (Sₙ1)"; why = "Weak nucleophile/base in polar protic solvent waits for the leaving group to depart, forming a 2° carbocation (watch for rearrangements!)."; }
+  } else { // 3°
+    if (r === "both") { mech = "E2 Major"; steps = 1; rate = "k[RX][Base]"; stereo = "Zaitsev (more substituted) alkene"; why = "3° carbon completely blocks Sₙ2 backside attack! Strong base drives rapid concerted E2 elimination."; }
+    else if (r === "weak" || r === "nu") { mech = "Sₙ1 + E1"; steps = 2; rate = "k[RX]"; stereo = "Racemic mixture (Sₙ1)"; why = "3° carbocation is highly stable! Leaving group departs first in the rate-determining step; heat shifts the ratio toward E1."; }
+  }
+  document.getElementById("mech").textContent = mech;
+  document.getElementById("meta").innerHTML =
+    "<strong>Rate Law:</strong> " + rate + "<br/>" +
+    "<strong>Stereochemistry:</strong> " + stereo + "<br/>" +
+    "<strong>Solvent Note:</strong> " + (sv === "aprotic" ? "Polar aprotic leaves anions unsolvated (boosts Sₙ2)." : "Polar protic stabilizes carbocations and leaving groups (boosts Sₙ1/E1).") + "<br/><br/>" + why;
+  drawDiagram(steps, mech);
+}
+["sub","reag","solv"].forEach(id => document.getElementById(id).onchange = update);
+update();
+</script>
+</body>
+</html>

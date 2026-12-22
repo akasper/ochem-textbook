@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>pKa & Acid-Base Equilibrium Lab</title>
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 16px; background: #f8fafc; color: #1e293b; }
+  .box { max-width: 740px; margin: 0 auto; background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 18px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+  @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+  select { width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #94a3b8; font-size: 0.95rem; }
+  .rxn { text-align: center; font-size: 1.15rem; font-weight: 700; padding: 14px; background: #f1f5f9; border-radius: 8px; margin: 12px 0; }
+  .arrow { color: #d81b60; margin: 0 10px; font-size: 1.35rem; }
+  .res { padding: 12px; border-radius: 8px; background: #fdf2f8; border-left: 4px solid #d81b60; font-size: 0.95rem; }
+</style>
+</head>
+<body>
+<div class="box">
+  <h3 style="margin-top:0">Predict Organic Acid–Base Equilibria Using pKₐ</h3>
+  <div class="grid">
+    <div>
+      <label><strong>Acid (H–A)</strong></label><br/>
+      <select id="acidSel"></select>
+    </div>
+    <div>
+      <label><strong>Base (B⁻)</strong></label><br/>
+      <select id="baseSel"></select>
+    </div>
+  </div>
+  <div class="rxn" id="rxn"></div>
+  <div class="res" id="res"></div>
+</div>
+<script>
+const pairs = [
+  { name:"Hydrochloric acid (HCl)", acid:"HCl", base:"Cl⁻", pka:-7, why:"Large Cl atom stabilizes negative charge easily (Atom effect)." },
+  { name:"Acetic acid (CH₃COOH)", acid:"CH₃COOH", base:"CH₃COO⁻", pka:4.8, why:"Conjugate base shares negative charge across two oxygens via resonance!" },
+  { name:"Phenol (C₆H₅OH)", acid:"PhOH", base:"PhO⁻", pka:10, why:"Conjugate base lone pair delocalizes into the benzene ring." },
+  { name:"Water (H₂O)", acid:"H₂O", base:"OH⁻", pka:15.7, why:"Negative charge sits localized on electronegative oxygen." },
+  { name:"Ethanol (CH₃CH₂OH)", acid:"EtOH", base:"EtO⁻", pka:16, why:"Similar to water; negative charge sits on oxygen." },
+  { name:"Acetone (α-H, CH₃COCH₃)", acid:"CH₃COCH₃", base:"CH₃COCH₂⁻", pka:20, why:"Enolate resonance places negative charge onto oxygen." },
+  { name:"Terminal Alkyne (HC≡CH)", acid:"HC≡CH", base:"HC≡C⁻", pka:25, why:"sp orbital has 50% s-character, holding the lone pair close to the nucleus (Orbital effect)." },
+  { name:"Ammonia (NH₃)", acid:"NH₃", base:"NH₂⁻", pka:38, why:"Nitrogen is less electronegative than oxygen, so NH₂⁻ is a very strong base." },
+  { name:"Ethane (CH₃CH₃)", acid:"CH₃CH₃", base:"CH₃CH₂⁻", pka:50, why:"Carbon is not electronegative; sp³ carbanions are extraordinarily strong bases." }
+];
+const aSel = document.getElementById("acidSel");
+const bSel = document.getElementById("baseSel");
+pairs.forEach((p, i) => {
+  aSel.add(new Option(p.name + " (pKₐ ≈ " + p.pka + ")", i));
+  bSel.add(new Option(p.base + " (conj. acid " + p.acid + ", pKₐ ≈ " + p.pka + ")", i));
+});
+aSel.value = 1; // Acetic acid
+bSel.value = 3; // OH-
+
+function update() {
+  const A = pairs[aSel.value];
+  const B = pairs[bSel.value];
+  const dpka = +(B.pka - A.pka).toFixed(1);
+  let arrow = "⇌", verdict = "";
+  if (dpka > 2) {
+    arrow = "⟶";
+    verdict = "<strong>Products strongly favored!</strong> Equilibrium always favors the <em>weaker acid</em> (higher pKₐ). Because " + B.acid + " (pKₐ " + B.pka + ") is much weaker than " + A.acid + " (pKₐ " + A.pka + "), K_eq ≈ 10^(" + dpka + ").";
+  } else if (dpka < -2) {
+    arrow = "⟵";
+    verdict = "<strong>Reactants strongly favored!</strong> " + B.base + " is too weak a base to deprotonate " + A.acid + " effectively. K_eq ≈ 10^(" + dpka + ").";
+  } else {
+    arrow = "⇌";
+    verdict = "<strong>Reversible mixture!</strong> Both acids have similar pKₐ values (ΔpKₐ = " + dpka + "), so significant amounts of reactants and products coexist at equilibrium.";
+  }
+  document.getElementById("rxn").innerHTML =
+    A.acid + " (pKₐ " + A.pka + ") + " + B.base + ' <span class="arrow">' + arrow + "</span> " + A.base + " + " + B.acid + " (pKₐ " + B.pka + ")";
+  document.getElementById("res").innerHTML = verdict + "<br/><br/><strong>ARIO Insight (" + A.acid + "):</strong> " + A.why;
+}
+aSel.onchange = update; bSel.onchange = update;
+update();
+</script>
+</body>
+</html>

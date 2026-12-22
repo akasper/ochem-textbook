@@ -1,0 +1,2159 @@
+{
+  "metadata": {
+    "title": "Organic Chemistry from Scratch \u2014 Learning Graph",
+    "description": "136-concept directed acyclic dependency graph bridging zero chemistry background through AP Chemistry foundations into core Organic Chemistry.",
+    "creator": "Organic Chemistry from Scratch iBook",
+    "date": "2026-12-22",
+    "version": "1.0",
+    "format": "Learning Graph JSON v1.0",
+    "schema": "https://raw.githubusercontent.com/dmccreary/learning-graphs/refs/heads/main/src/schema/learning-graph-schema.json",
+    "license": "CC BY-NC-SA 4.0 DEED"
+  },
+  "groups": {
+    "FOUND": {
+      "classifierName": "Matter & Atomic Foundations (AP Unit 1)",
+      "color": "#00897B",
+      "font": {
+        "color": "white"
+      }
+    },
+    "BOND": {
+      "classifierName": "Chemical Bonding & Resonance (AP Unit 2)",
+      "color": "#1E88E5",
+      "font": {
+        "color": "white"
+      }
+    },
+    "SHAPE": {
+      "classifierName": "3D Geometry, Hybridization & IMFs (AP Units 2\u20133)",
+      "color": "#3949AB",
+      "font": {
+        "color": "white"
+      }
+    },
+    "ENERG": {
+      "classifierName": "Thermodynamics, Kinetics & Equilibrium (AP Units 5\u20137, 9)",
+      "color": "#8E24AA",
+      "font": {
+        "color": "white"
+      }
+    },
+    "ACID": {
+      "classifierName": "Acid-Base Chemistry & pKa (AP Unit 8)",
+      "color": "#D81B60",
+      "font": {
+        "color": "white"
+      }
+    },
+    "FUNC": {
+      "classifierName": "Functional Groups, Naming & Alkanes",
+      "color": "#43A047",
+      "font": {
+        "color": "white"
+      }
+    },
+    "STEREO": {
+      "classifierName": "Stereochemistry & Chirality",
+      "color": "#00ACC1",
+      "font": {
+        "color": "white"
+      }
+    },
+    "MECH": {
+      "classifierName": "Curved Arrows, Mechanisms, Substitution & Elimination",
+      "color": "#FB8C00",
+      "font": {
+        "color": "black"
+      }
+    },
+    "ADD": {
+      "classifierName": "Alkenes, Alkynes, Alcohols & Ethers",
+      "color": "#F4511E",
+      "font": {
+        "color": "white"
+      }
+    },
+    "AROM": {
+      "classifierName": "Conjugation & Aromaticity",
+      "color": "#6D4C41",
+      "font": {
+        "color": "white"
+      }
+    },
+    "CARB": {
+      "classifierName": "Carbonyl Chemistry & Enolates",
+      "color": "#5E35B1",
+      "font": {
+        "color": "white"
+      }
+    },
+    "SPEC": {
+      "classifierName": "Spectroscopy, Biomolecules & Retrosynthesis",
+      "color": "#546E7A",
+      "font": {
+        "color": "white"
+      }
+    }
+  },
+  "nodes": [
+    {
+      "id": 1,
+      "label": "Matter and Pure Substances",
+      "group": "FOUND",
+      "shape": "box",
+      "cis": 124757
+    },
+    {
+      "id": 2,
+      "label": "Elements and Atoms",
+      "group": "FOUND",
+      "cis": 124482
+    },
+    {
+      "id": 3,
+      "label": "Protons, Neutrons, and Electrons",
+      "group": "FOUND",
+      "cis": 124481
+    },
+    {
+      "id": 4,
+      "label": "Atomic Number and Mass Number",
+      "group": "FOUND",
+      "cis": 76907
+    },
+    {
+      "id": 5,
+      "label": "Isotopes and Atomic Mass",
+      "group": "FOUND",
+      "cis": 10
+    },
+    {
+      "id": 6,
+      "label": "Electron Shells and Energy Levels",
+      "group": "FOUND",
+      "cis": 47573
+    },
+    {
+      "id": 7,
+      "label": "Atomic Orbitals (s and p)",
+      "group": "FOUND",
+      "cis": 47572
+    },
+    {
+      "id": 8,
+      "label": "Electron Configuration",
+      "group": "FOUND",
+      "cis": 47419
+    },
+    {
+      "id": 9,
+      "label": "Valence Electrons",
+      "group": "FOUND",
+      "cis": 47418
+    },
+    {
+      "id": 10,
+      "label": "Periodic Table Organization",
+      "group": "FOUND",
+      "cis": 29457
+    },
+    {
+      "id": 11,
+      "label": "Octet Rule",
+      "group": "FOUND",
+      "cis": 12296
+    },
+    {
+      "id": 12,
+      "label": "Atomic Radius Trend",
+      "group": "FOUND",
+      "cis": 8581
+    },
+    {
+      "id": 13,
+      "label": "Electronegativity",
+      "group": "FOUND",
+      "cis": 8577
+    },
+    {
+      "id": 14,
+      "label": "Ionization Energy and Electron Affinity",
+      "group": "FOUND",
+      "cis": 2
+    },
+    {
+      "id": 15,
+      "label": "Why Carbon Forms Four Bonds",
+      "group": "FOUND",
+      "cis": 668
+    },
+    {
+      "id": 16,
+      "label": "Ionic Bonding and Ions",
+      "group": "BOND",
+      "cis": 1
+    },
+    {
+      "id": 17,
+      "label": "Covalent Bonding",
+      "group": "BOND",
+      "cis": 6683
+    },
+    {
+      "id": 18,
+      "label": "Nonpolar vs Polar Covalent Bonds",
+      "group": "BOND",
+      "cis": 1223
+    },
+    {
+      "id": 19,
+      "label": "Bond Dipoles and Partial Charges",
+      "group": "BOND",
+      "cis": 1219
+    },
+    {
+      "id": 20,
+      "label": "Lewis Dot Structures",
+      "group": "BOND",
+      "cis": 4943
+    },
+    {
+      "id": 21,
+      "label": "Single, Double, and Triple Bonds",
+      "group": "BOND",
+      "cis": 577
+    },
+    {
+      "id": 22,
+      "label": "Lone Pairs and Bonding Pairs",
+      "group": "BOND",
+      "cis": 1996
+    },
+    {
+      "id": 23,
+      "label": "Formal Charge",
+      "group": "BOND",
+      "cis": 53
+    },
+    {
+      "id": 24,
+      "label": "Resonance Structures",
+      "group": "BOND",
+      "cis": 49
+    },
+    {
+      "id": 25,
+      "label": "Resonance Hybrid and Electron Delocalization",
+      "group": "BOND",
+      "cis": 31
+    },
+    {
+      "id": 26,
+      "label": "Curved Arrows for Resonance",
+      "group": "BOND",
+      "cis": 14
+    },
+    {
+      "id": 27,
+      "label": "Major vs Minor Resonance Contributors",
+      "group": "BOND",
+      "cis": 3
+    },
+    {
+      "id": 28,
+      "label": "Steric Number and Electron Domains",
+      "group": "SHAPE",
+      "cis": 1551
+    },
+    {
+      "id": 29,
+      "label": "VSEPR Molecular Geometry",
+      "group": "SHAPE",
+      "cis": 1398
+    },
+    {
+      "id": 30,
+      "label": "Tetrahedral, Trigonal Planar, and Linear Shapes",
+      "group": "SHAPE",
+      "cis": 735
+    },
+    {
+      "id": 31,
+      "label": "Molecular Polarity and Net Dipole Moment",
+      "group": "SHAPE",
+      "cis": 662
+    },
+    {
+      "id": 32,
+      "label": "Orbital Hybridization",
+      "group": "SHAPE",
+      "cis": 152
+    },
+    {
+      "id": 33,
+      "label": "sp3, sp2, and sp Hybrid Orbitals",
+      "group": "SHAPE",
+      "cis": 151
+    },
+    {
+      "id": 34,
+      "label": "Sigma and Pi Bonds",
+      "group": "SHAPE",
+      "cis": 91
+    },
+    {
+      "id": 35,
+      "label": "Restricted Rotation Around Double Bonds",
+      "group": "SHAPE",
+      "cis": 10
+    },
+    {
+      "id": 36,
+      "label": "Skeletal (Bond-Line) Structures",
+      "group": "SHAPE",
+      "cis": 475
+    },
+    {
+      "id": 37,
+      "label": "Intermolecular Forces Overview",
+      "group": "SHAPE",
+      "cis": 419
+    },
+    {
+      "id": 38,
+      "label": "London Dispersion Forces",
+      "group": "SHAPE",
+      "cis": 176
+    },
+    {
+      "id": 39,
+      "label": "Dipole-Dipole and Hydrogen Bonding",
+      "group": "SHAPE",
+      "cis": 242
+    },
+    {
+      "id": 40,
+      "label": "Boiling Point and Solubility Trends",
+      "group": "SHAPE",
+      "cis": 175
+    },
+    {
+      "id": 41,
+      "label": "Bond Dissociation Energy",
+      "group": "ENERG",
+      "cis": 426
+    },
+    {
+      "id": 42,
+      "label": "Enthalpy (Delta H) and Exothermic vs Endothermic",
+      "group": "ENERG",
+      "cis": 332
+    },
+    {
+      "id": 43,
+      "label": "Entropy (Delta S)",
+      "group": "ENERG",
+      "cis": 274
+    },
+    {
+      "id": 44,
+      "label": "Gibbs Free Energy (Delta G)",
+      "group": "ENERG",
+      "cis": 273
+    },
+    {
+      "id": 45,
+      "label": "Chemical Equilibrium and Keq",
+      "group": "ENERG",
+      "cis": 74
+    },
+    {
+      "id": 46,
+      "label": "Le Chatelier's Principle",
+      "group": "ENERG",
+      "cis": 6
+    },
+    {
+      "id": 47,
+      "label": "Reaction Rate and Rate Laws",
+      "group": "ENERG",
+      "cis": 139
+    },
+    {
+      "id": 48,
+      "label": "Activation Energy (Ea) and Transition States",
+      "group": "ENERG",
+      "cis": 138
+    },
+    {
+      "id": 49,
+      "label": "Reaction Coordinate Diagrams",
+      "group": "ENERG",
+      "cis": 58
+    },
+    {
+      "id": 50,
+      "label": "Reactive Intermediates vs Transition States",
+      "group": "ENERG",
+      "cis": 53
+    },
+    {
+      "id": 51,
+      "label": "Hammond Postulate and Catalysts",
+      "group": "ENERG",
+      "cis": 3
+    },
+    {
+      "id": 52,
+      "label": "Bronsted-Lowry Acids and Bases",
+      "group": "ACID",
+      "cis": 241
+    },
+    {
+      "id": 53,
+      "label": "Conjugate Acid-Base Pairs",
+      "group": "ACID",
+      "cis": 78
+    },
+    {
+      "id": 54,
+      "label": "Ka and the pKa Scale",
+      "group": "ACID",
+      "cis": 66
+    },
+    {
+      "id": 55,
+      "label": "Predicting Acid-Base Equilibrium with pKa",
+      "group": "ACID",
+      "cis": 1
+    },
+    {
+      "id": 56,
+      "label": "ARIO: Atom Effect on Acidity",
+      "group": "ACID",
+      "cis": 1
+    },
+    {
+      "id": 57,
+      "label": "ARIO: Resonance Stabilization of Conjugate Base",
+      "group": "ACID",
+      "cis": 4
+    },
+    {
+      "id": 58,
+      "label": "ARIO: Inductive Effect",
+      "group": "ACID",
+      "cis": 3
+    },
+    {
+      "id": 59,
+      "label": "ARIO: Orbital Hybridization Effect",
+      "group": "ACID",
+      "cis": 3
+    },
+    {
+      "id": 60,
+      "label": "Lewis Acids and Lewis Bases",
+      "group": "ACID",
+      "cis": 136
+    },
+    {
+      "id": 61,
+      "label": "Hydrocarbons and Alkanes",
+      "group": "FUNC",
+      "cis": 192
+    },
+    {
+      "id": 62,
+      "label": "Functional Groups Overview",
+      "group": "FUNC",
+      "cis": 153
+    },
+    {
+      "id": 63,
+      "label": "Alkenes, Alkynes, and Aromatics",
+      "group": "FUNC",
+      "cis": 39
+    },
+    {
+      "id": 64,
+      "label": "Oxygen-Containing Functional Groups",
+      "group": "FUNC",
+      "cis": 38
+    },
+    {
+      "id": 65,
+      "label": "Nitrogen and Halogen Functional Groups",
+      "group": "FUNC",
+      "cis": 38
+    },
+    {
+      "id": 66,
+      "label": "Degree of Unsaturation (IHD)",
+      "group": "FUNC",
+      "cis": 10
+    },
+    {
+      "id": 67,
+      "label": "Constitutional Isomers",
+      "group": "FUNC",
+      "cis": 123
+    },
+    {
+      "id": 68,
+      "label": "IUPAC Nomenclature Basics",
+      "group": "FUNC",
+      "cis": 34
+    },
+    {
+      "id": 69,
+      "label": "Conformational Analysis and Newman Projections",
+      "group": "FUNC",
+      "cis": 20
+    },
+    {
+      "id": 70,
+      "label": "Torsional and Steric Strain",
+      "group": "FUNC",
+      "cis": 6
+    },
+    {
+      "id": 71,
+      "label": "Cycloalkanes and Ring Strain",
+      "group": "FUNC",
+      "cis": 4
+    },
+    {
+      "id": 72,
+      "label": "Cyclohexane Chair Conformations",
+      "group": "FUNC",
+      "cis": 2
+    },
+    {
+      "id": 73,
+      "label": "Axial vs Equatorial Substituents and Ring Flips",
+      "group": "FUNC",
+      "cis": 1
+    },
+    {
+      "id": 74,
+      "label": "Stereoisomers vs Constitutional Isomers",
+      "group": "STEREO",
+      "cis": 88
+    },
+    {
+      "id": 75,
+      "label": "Chirality and Chiral Centers",
+      "group": "STEREO",
+      "cis": 87
+    },
+    {
+      "id": 76,
+      "label": "Enantiomers and Mirror Images",
+      "group": "STEREO",
+      "cis": 47
+    },
+    {
+      "id": 77,
+      "label": "Cahn-Ingold-Prelog (R/S) Configuration",
+      "group": "STEREO",
+      "cis": 20
+    },
+    {
+      "id": 78,
+      "label": "Optical Activity and Racemic Mixtures",
+      "group": "STEREO",
+      "cis": 10
+    },
+    {
+      "id": 79,
+      "label": "Diastereomers",
+      "group": "STEREO",
+      "cis": 15
+    },
+    {
+      "id": 80,
+      "label": "Meso Compounds",
+      "group": "STEREO",
+      "cis": 1
+    },
+    {
+      "id": 81,
+      "label": "Cis-Trans and E/Z Alkene Stereoisomers",
+      "group": "STEREO",
+      "cis": 9
+    },
+    {
+      "id": 82,
+      "label": "Chirality in Biology and Medicine",
+      "group": "STEREO",
+      "cis": 1
+    },
+    {
+      "id": 83,
+      "label": "Homolytic vs Heterolytic Bond Cleavage",
+      "group": "MECH",
+      "cis": 90
+    },
+    {
+      "id": 84,
+      "label": "Nucleophiles and Electrophiles",
+      "group": "MECH",
+      "cis": 135
+    },
+    {
+      "id": 85,
+      "label": "Leaving Group Ability",
+      "group": "MECH",
+      "cis": 53
+    },
+    {
+      "id": 86,
+      "label": "Four Fundamental Arrow-Pushing Patterns",
+      "group": "MECH",
+      "cis": 13
+    },
+    {
+      "id": 87,
+      "label": "Carbocation Stability and Hyperconjugation",
+      "group": "MECH",
+      "cis": 36
+    },
+    {
+      "id": 88,
+      "label": "Carbocation Rearrangements (Hydride and Methyl Shifts)",
+      "group": "MECH",
+      "cis": 2
+    },
+    {
+      "id": 89,
+      "label": "Polar Protic vs Polar Aprotic Solvents",
+      "group": "MECH",
+      "cis": 20
+    },
+    {
+      "id": 90,
+      "label": "Alkyl Halides and Substrate Classification (1, 2, 3)",
+      "group": "MECH",
+      "cis": 33
+    },
+    {
+      "id": 91,
+      "label": "SN2 Mechanism and Walden Inversion",
+      "group": "MECH",
+      "cis": 10
+    },
+    {
+      "id": 92,
+      "label": "SN1 Mechanism and Racemization",
+      "group": "MECH",
+      "cis": 9
+    },
+    {
+      "id": 93,
+      "label": "E2 Mechanism and Anti-Periplanar Geometry",
+      "group": "MECH",
+      "cis": 13
+    },
+    {
+      "id": 94,
+      "label": "Zaitsev vs Hofmann Regioselectivity",
+      "group": "MECH",
+      "cis": 5
+    },
+    {
+      "id": 95,
+      "label": "E1 Mechanism",
+      "group": "MECH",
+      "cis": 4
+    },
+    {
+      "id": 96,
+      "label": "Competition Between SN2, SN1, E2, and E1",
+      "group": "MECH",
+      "cis": 3
+    },
+    {
+      "id": 97,
+      "label": "Kinetic vs Thermodynamic Control",
+      "group": "MECH",
+      "cis": 1
+    },
+    {
+      "id": 98,
+      "label": "Electrophilic Addition to Alkenes",
+      "group": "ADD",
+      "cis": 12
+    },
+    {
+      "id": 99,
+      "label": "Markovnikov's Rule",
+      "group": "ADD",
+      "cis": 5
+    },
+    {
+      "id": 100,
+      "label": "Hydrohalogenation and Acid-Catalyzed Hydration",
+      "group": "ADD",
+      "cis": 1
+    },
+    {
+      "id": 101,
+      "label": "Oxymercuration and Hydroboration-Oxidation",
+      "group": "ADD",
+      "cis": 3
+    },
+    {
+      "id": 102,
+      "label": "Halogenation and Anti-Addition via Halonium Ion",
+      "group": "ADD",
+      "cis": 1
+    },
+    {
+      "id": 103,
+      "label": "Catalytic Hydrogenation and Ozonolysis",
+      "group": "ADD",
+      "cis": 2
+    },
+    {
+      "id": 104,
+      "label": "Alkyne Acidity and Acetylide Alkylation",
+      "group": "ADD",
+      "cis": 2
+    },
+    {
+      "id": 105,
+      "label": "Alkyne Reduction (Lindlar and Dissolving Metal)",
+      "group": "ADD",
+      "cis": 1
+    },
+    {
+      "id": 106,
+      "label": "Alcohol Properties and Acid-Base Behavior",
+      "group": "ADD",
+      "cis": 7
+    },
+    {
+      "id": 107,
+      "label": "Converting Alcohols to Good Leaving Groups (TsCl, SOCl2, PBr3)",
+      "group": "ADD",
+      "cis": 1
+    },
+    {
+      "id": 108,
+      "label": "Oxidation of Alcohols (PCC vs Chromic Acid)",
+      "group": "ADD",
+      "cis": 2
+    },
+    {
+      "id": 109,
+      "label": "Williamson Ether Synthesis",
+      "group": "ADD",
+      "cis": 2
+    },
+    {
+      "id": 110,
+      "label": "Epoxide Ring-Opening (Acidic vs Basic Conditions)",
+      "group": "ADD",
+      "cis": 1
+    },
+    {
+      "id": 111,
+      "label": "Conjugated Dienes and Allylic Resonance",
+      "group": "AROM",
+      "cis": 8
+    },
+    {
+      "id": 112,
+      "label": "Diels-Alder Cycloaddition Reaction",
+      "group": "AROM",
+      "cis": 1
+    },
+    {
+      "id": 113,
+      "label": "Benzene Structure and Aromatic Stability",
+      "group": "AROM",
+      "cis": 6
+    },
+    {
+      "id": 114,
+      "label": "Huckel's Rule (4n + 2 Pi Electrons)",
+      "group": "AROM",
+      "cis": 2
+    },
+    {
+      "id": 115,
+      "label": "Electrophilic Aromatic Substitution (EAS)",
+      "group": "AROM",
+      "cis": 3
+    },
+    {
+      "id": 116,
+      "label": "Activating, Deactivating, and Directing Groups",
+      "group": "AROM",
+      "cis": 2
+    },
+    {
+      "id": 117,
+      "label": "Carbonyl Group Polarity and Reactivity",
+      "group": "CARB",
+      "cis": 20
+    },
+    {
+      "id": 118,
+      "label": "Nucleophilic Addition to Aldehydes and Ketones",
+      "group": "CARB",
+      "cis": 10
+    },
+    {
+      "id": 119,
+      "label": "Hydride Reductions (NaBH4 and LiAlH4)",
+      "group": "CARB",
+      "cis": 1
+    },
+    {
+      "id": 120,
+      "label": "Grignard Reagents and Carbon-Carbon Bond Formation",
+      "group": "CARB",
+      "cis": 3
+    },
+    {
+      "id": 121,
+      "label": "Hemiacetals, Acetals, and Imines",
+      "group": "CARB",
+      "cis": 3
+    },
+    {
+      "id": 122,
+      "label": "Carboxylic Acid Derivatives Reactivity Ladder",
+      "group": "CARB",
+      "cis": 6
+    },
+    {
+      "id": 123,
+      "label": "Nucleophilic Acyl Substitution and Fischer Esterification",
+      "group": "CARB",
+      "cis": 5
+    },
+    {
+      "id": 124,
+      "label": "Alpha-Carbon Acidity, Enols, and Enolates",
+      "group": "CARB",
+      "cis": 3
+    },
+    {
+      "id": 125,
+      "label": "Aldol Addition and Condensation",
+      "group": "CARB",
+      "cis": 2
+    },
+    {
+      "id": 126,
+      "label": "Mass Spectrometry and Molecular Formula",
+      "group": "SPEC",
+      "cis": 9
+    },
+    {
+      "id": 127,
+      "label": "Infrared (IR) Spectroscopy and Functional Groups",
+      "group": "SPEC",
+      "cis": 3
+    },
+    {
+      "id": 128,
+      "label": "Proton (1H) NMR: Chemical Shift and Integration",
+      "group": "SPEC",
+      "cis": 6
+    },
+    {
+      "id": 129,
+      "label": "1H NMR Spin-Spin Splitting (n + 1 Rule)",
+      "group": "SPEC",
+      "cis": 3
+    },
+    {
+      "id": 130,
+      "label": "Carbon-13 (13C) NMR and Structure Elucidation",
+      "group": "SPEC",
+      "cis": 2
+    },
+    {
+      "id": 131,
+      "label": "Carbohydrates and Stereochemistry of Glucose",
+      "group": "SPEC",
+      "cis": 2
+    },
+    {
+      "id": 132,
+      "label": "Amino Acids, Zwitterions, and Peptide Bonds",
+      "group": "SPEC",
+      "cis": 1
+    },
+    {
+      "id": 133,
+      "label": "Lipids, Fatty Acids, and Cell Membranes",
+      "group": "SPEC",
+      "cis": 1
+    },
+    {
+      "id": 134,
+      "label": "Nucleic Acids and Hydrogen-Bonded Base Pairing",
+      "group": "SPEC",
+      "cis": 1
+    },
+    {
+      "id": 135,
+      "label": "Retrosynthetic Analysis and Synthons",
+      "group": "SPEC",
+      "cis": 2
+    },
+    {
+      "id": 136,
+      "label": "Multi-Step Organic Synthesis Strategy",
+      "group": "SPEC",
+      "cis": 1
+    }
+  ],
+  "edges": [
+    {
+      "from": 2,
+      "to": 1
+    },
+    {
+      "from": 3,
+      "to": 2
+    },
+    {
+      "from": 4,
+      "to": 3
+    },
+    {
+      "from": 5,
+      "to": 4
+    },
+    {
+      "from": 6,
+      "to": 3
+    },
+    {
+      "from": 7,
+      "to": 6
+    },
+    {
+      "from": 8,
+      "to": 4
+    },
+    {
+      "from": 8,
+      "to": 7
+    },
+    {
+      "from": 9,
+      "to": 8
+    },
+    {
+      "from": 10,
+      "to": 4
+    },
+    {
+      "from": 10,
+      "to": 9
+    },
+    {
+      "from": 11,
+      "to": 9
+    },
+    {
+      "from": 11,
+      "to": 10
+    },
+    {
+      "from": 12,
+      "to": 10
+    },
+    {
+      "from": 13,
+      "to": 10
+    },
+    {
+      "from": 13,
+      "to": 12
+    },
+    {
+      "from": 14,
+      "to": 10
+    },
+    {
+      "from": 14,
+      "to": 12
+    },
+    {
+      "from": 15,
+      "to": 9
+    },
+    {
+      "from": 15,
+      "to": 11
+    },
+    {
+      "from": 15,
+      "to": 13
+    },
+    {
+      "from": 16,
+      "to": 11
+    },
+    {
+      "from": 16,
+      "to": 13
+    },
+    {
+      "from": 16,
+      "to": 14
+    },
+    {
+      "from": 17,
+      "to": 11
+    },
+    {
+      "from": 17,
+      "to": 13
+    },
+    {
+      "from": 18,
+      "to": 13
+    },
+    {
+      "from": 18,
+      "to": 17
+    },
+    {
+      "from": 19,
+      "to": 18
+    },
+    {
+      "from": 20,
+      "to": 9
+    },
+    {
+      "from": 20,
+      "to": 11
+    },
+    {
+      "from": 20,
+      "to": 17
+    },
+    {
+      "from": 21,
+      "to": 20
+    },
+    {
+      "from": 22,
+      "to": 20
+    },
+    {
+      "from": 23,
+      "to": 9
+    },
+    {
+      "from": 23,
+      "to": 20
+    },
+    {
+      "from": 23,
+      "to": 22
+    },
+    {
+      "from": 24,
+      "to": 20
+    },
+    {
+      "from": 24,
+      "to": 21
+    },
+    {
+      "from": 24,
+      "to": 23
+    },
+    {
+      "from": 25,
+      "to": 24
+    },
+    {
+      "from": 26,
+      "to": 22
+    },
+    {
+      "from": 26,
+      "to": 24
+    },
+    {
+      "from": 27,
+      "to": 23
+    },
+    {
+      "from": 27,
+      "to": 24
+    },
+    {
+      "from": 27,
+      "to": 25
+    },
+    {
+      "from": 28,
+      "to": 20
+    },
+    {
+      "from": 28,
+      "to": 22
+    },
+    {
+      "from": 29,
+      "to": 28
+    },
+    {
+      "from": 30,
+      "to": 29
+    },
+    {
+      "from": 31,
+      "to": 19
+    },
+    {
+      "from": 31,
+      "to": 29
+    },
+    {
+      "from": 32,
+      "to": 7
+    },
+    {
+      "from": 32,
+      "to": 28
+    },
+    {
+      "from": 32,
+      "to": 30
+    },
+    {
+      "from": 33,
+      "to": 32
+    },
+    {
+      "from": 34,
+      "to": 21
+    },
+    {
+      "from": 34,
+      "to": 33
+    },
+    {
+      "from": 35,
+      "to": 34
+    },
+    {
+      "from": 36,
+      "to": 15
+    },
+    {
+      "from": 36,
+      "to": 20
+    },
+    {
+      "from": 36,
+      "to": 30
+    },
+    {
+      "from": 37,
+      "to": 31
+    },
+    {
+      "from": 38,
+      "to": 37
+    },
+    {
+      "from": 39,
+      "to": 19
+    },
+    {
+      "from": 39,
+      "to": 31
+    },
+    {
+      "from": 39,
+      "to": 37
+    },
+    {
+      "from": 40,
+      "to": 38
+    },
+    {
+      "from": 40,
+      "to": 39
+    },
+    {
+      "from": 41,
+      "to": 17
+    },
+    {
+      "from": 41,
+      "to": 21
+    },
+    {
+      "from": 42,
+      "to": 41
+    },
+    {
+      "from": 43,
+      "to": 1
+    },
+    {
+      "from": 44,
+      "to": 42
+    },
+    {
+      "from": 44,
+      "to": 43
+    },
+    {
+      "from": 45,
+      "to": 44
+    },
+    {
+      "from": 46,
+      "to": 45
+    },
+    {
+      "from": 47,
+      "to": 44
+    },
+    {
+      "from": 48,
+      "to": 47
+    },
+    {
+      "from": 49,
+      "to": 42
+    },
+    {
+      "from": 49,
+      "to": 44
+    },
+    {
+      "from": 49,
+      "to": 48
+    },
+    {
+      "from": 50,
+      "to": 48
+    },
+    {
+      "from": 50,
+      "to": 49
+    },
+    {
+      "from": 51,
+      "to": 48
+    },
+    {
+      "from": 51,
+      "to": 49
+    },
+    {
+      "from": 51,
+      "to": 50
+    },
+    {
+      "from": 52,
+      "to": 20
+    },
+    {
+      "from": 52,
+      "to": 22
+    },
+    {
+      "from": 53,
+      "to": 52
+    },
+    {
+      "from": 54,
+      "to": 45
+    },
+    {
+      "from": 54,
+      "to": 53
+    },
+    {
+      "from": 55,
+      "to": 45
+    },
+    {
+      "from": 55,
+      "to": 54
+    },
+    {
+      "from": 56,
+      "to": 12
+    },
+    {
+      "from": 56,
+      "to": 13
+    },
+    {
+      "from": 56,
+      "to": 53
+    },
+    {
+      "from": 57,
+      "to": 25
+    },
+    {
+      "from": 57,
+      "to": 53
+    },
+    {
+      "from": 58,
+      "to": 18
+    },
+    {
+      "from": 58,
+      "to": 53
+    },
+    {
+      "from": 59,
+      "to": 33
+    },
+    {
+      "from": 59,
+      "to": 53
+    },
+    {
+      "from": 60,
+      "to": 22
+    },
+    {
+      "from": 60,
+      "to": 52
+    },
+    {
+      "from": 61,
+      "to": 15
+    },
+    {
+      "from": 61,
+      "to": 36
+    },
+    {
+      "from": 62,
+      "to": 19
+    },
+    {
+      "from": 62,
+      "to": 36
+    },
+    {
+      "from": 62,
+      "to": 40
+    },
+    {
+      "from": 63,
+      "to": 34
+    },
+    {
+      "from": 63,
+      "to": 62
+    },
+    {
+      "from": 64,
+      "to": 39
+    },
+    {
+      "from": 64,
+      "to": 62
+    },
+    {
+      "from": 65,
+      "to": 62
+    },
+    {
+      "from": 66,
+      "to": 21
+    },
+    {
+      "from": 66,
+      "to": 61
+    },
+    {
+      "from": 66,
+      "to": 63
+    },
+    {
+      "from": 67,
+      "to": 36
+    },
+    {
+      "from": 67,
+      "to": 61
+    },
+    {
+      "from": 68,
+      "to": 61
+    },
+    {
+      "from": 68,
+      "to": 62
+    },
+    {
+      "from": 68,
+      "to": 67
+    },
+    {
+      "from": 69,
+      "to": 30
+    },
+    {
+      "from": 69,
+      "to": 34
+    },
+    {
+      "from": 69,
+      "to": 61
+    },
+    {
+      "from": 70,
+      "to": 69
+    },
+    {
+      "from": 71,
+      "to": 61
+    },
+    {
+      "from": 71,
+      "to": 70
+    },
+    {
+      "from": 72,
+      "to": 71
+    },
+    {
+      "from": 73,
+      "to": 70
+    },
+    {
+      "from": 73,
+      "to": 72
+    },
+    {
+      "from": 74,
+      "to": 67
+    },
+    {
+      "from": 75,
+      "to": 30
+    },
+    {
+      "from": 75,
+      "to": 74
+    },
+    {
+      "from": 76,
+      "to": 75
+    },
+    {
+      "from": 77,
+      "to": 4
+    },
+    {
+      "from": 77,
+      "to": 75
+    },
+    {
+      "from": 77,
+      "to": 76
+    },
+    {
+      "from": 78,
+      "to": 76
+    },
+    {
+      "from": 79,
+      "to": 75
+    },
+    {
+      "from": 79,
+      "to": 76
+    },
+    {
+      "from": 80,
+      "to": 75
+    },
+    {
+      "from": 80,
+      "to": 79
+    },
+    {
+      "from": 81,
+      "to": 35
+    },
+    {
+      "from": 81,
+      "to": 77
+    },
+    {
+      "from": 81,
+      "to": 79
+    },
+    {
+      "from": 82,
+      "to": 76
+    },
+    {
+      "from": 82,
+      "to": 79
+    },
+    {
+      "from": 83,
+      "to": 17
+    },
+    {
+      "from": 83,
+      "to": 41
+    },
+    {
+      "from": 84,
+      "to": 19
+    },
+    {
+      "from": 84,
+      "to": 60
+    },
+    {
+      "from": 85,
+      "to": 54
+    },
+    {
+      "from": 85,
+      "to": 83
+    },
+    {
+      "from": 85,
+      "to": 84
+    },
+    {
+      "from": 86,
+      "to": 26
+    },
+    {
+      "from": 86,
+      "to": 52
+    },
+    {
+      "from": 86,
+      "to": 84
+    },
+    {
+      "from": 86,
+      "to": 85
+    },
+    {
+      "from": 87,
+      "to": 33
+    },
+    {
+      "from": 87,
+      "to": 50
+    },
+    {
+      "from": 87,
+      "to": 83
+    },
+    {
+      "from": 88,
+      "to": 86
+    },
+    {
+      "from": 88,
+      "to": 87
+    },
+    {
+      "from": 89,
+      "to": 39
+    },
+    {
+      "from": 89,
+      "to": 40
+    },
+    {
+      "from": 89,
+      "to": 84
+    },
+    {
+      "from": 90,
+      "to": 65
+    },
+    {
+      "from": 90,
+      "to": 68
+    },
+    {
+      "from": 91,
+      "to": 48
+    },
+    {
+      "from": 91,
+      "to": 77
+    },
+    {
+      "from": 91,
+      "to": 84
+    },
+    {
+      "from": 91,
+      "to": 85
+    },
+    {
+      "from": 91,
+      "to": 89
+    },
+    {
+      "from": 91,
+      "to": 90
+    },
+    {
+      "from": 92,
+      "to": 50
+    },
+    {
+      "from": 92,
+      "to": 78
+    },
+    {
+      "from": 92,
+      "to": 85
+    },
+    {
+      "from": 92,
+      "to": 87
+    },
+    {
+      "from": 92,
+      "to": 89
+    },
+    {
+      "from": 92,
+      "to": 90
+    },
+    {
+      "from": 93,
+      "to": 48
+    },
+    {
+      "from": 93,
+      "to": 52
+    },
+    {
+      "from": 93,
+      "to": 69
+    },
+    {
+      "from": 93,
+      "to": 85
+    },
+    {
+      "from": 93,
+      "to": 90
+    },
+    {
+      "from": 94,
+      "to": 81
+    },
+    {
+      "from": 94,
+      "to": 93
+    },
+    {
+      "from": 95,
+      "to": 50
+    },
+    {
+      "from": 95,
+      "to": 87
+    },
+    {
+      "from": 95,
+      "to": 92
+    },
+    {
+      "from": 95,
+      "to": 93
+    },
+    {
+      "from": 96,
+      "to": 91
+    },
+    {
+      "from": 96,
+      "to": 92
+    },
+    {
+      "from": 96,
+      "to": 93
+    },
+    {
+      "from": 96,
+      "to": 94
+    },
+    {
+      "from": 96,
+      "to": 95
+    },
+    {
+      "from": 97,
+      "to": 44
+    },
+    {
+      "from": 97,
+      "to": 49
+    },
+    {
+      "from": 97,
+      "to": 94
+    },
+    {
+      "from": 98,
+      "to": 34
+    },
+    {
+      "from": 98,
+      "to": 63
+    },
+    {
+      "from": 98,
+      "to": 84
+    },
+    {
+      "from": 98,
+      "to": 87
+    },
+    {
+      "from": 99,
+      "to": 87
+    },
+    {
+      "from": 99,
+      "to": 98
+    },
+    {
+      "from": 100,
+      "to": 88
+    },
+    {
+      "from": 100,
+      "to": 99
+    },
+    {
+      "from": 101,
+      "to": 98
+    },
+    {
+      "from": 101,
+      "to": 99
+    },
+    {
+      "from": 102,
+      "to": 79
+    },
+    {
+      "from": 102,
+      "to": 98
+    },
+    {
+      "from": 103,
+      "to": 51
+    },
+    {
+      "from": 103,
+      "to": 98
+    },
+    {
+      "from": 104,
+      "to": 59
+    },
+    {
+      "from": 104,
+      "to": 63
+    },
+    {
+      "from": 104,
+      "to": 91
+    },
+    {
+      "from": 105,
+      "to": 81
+    },
+    {
+      "from": 105,
+      "to": 103
+    },
+    {
+      "from": 105,
+      "to": 104
+    },
+    {
+      "from": 106,
+      "to": 39
+    },
+    {
+      "from": 106,
+      "to": 54
+    },
+    {
+      "from": 106,
+      "to": 64
+    },
+    {
+      "from": 107,
+      "to": 85
+    },
+    {
+      "from": 107,
+      "to": 91
+    },
+    {
+      "from": 107,
+      "to": 106
+    },
+    {
+      "from": 108,
+      "to": 64
+    },
+    {
+      "from": 108,
+      "to": 106
+    },
+    {
+      "from": 109,
+      "to": 64
+    },
+    {
+      "from": 109,
+      "to": 91
+    },
+    {
+      "from": 109,
+      "to": 106
+    },
+    {
+      "from": 110,
+      "to": 71
+    },
+    {
+      "from": 110,
+      "to": 91
+    },
+    {
+      "from": 110,
+      "to": 92
+    },
+    {
+      "from": 110,
+      "to": 109
+    },
+    {
+      "from": 111,
+      "to": 25
+    },
+    {
+      "from": 111,
+      "to": 34
+    },
+    {
+      "from": 111,
+      "to": 63
+    },
+    {
+      "from": 112,
+      "to": 34
+    },
+    {
+      "from": 112,
+      "to": 81
+    },
+    {
+      "from": 112,
+      "to": 111
+    },
+    {
+      "from": 113,
+      "to": 25
+    },
+    {
+      "from": 113,
+      "to": 63
+    },
+    {
+      "from": 113,
+      "to": 111
+    },
+    {
+      "from": 114,
+      "to": 113
+    },
+    {
+      "from": 115,
+      "to": 84
+    },
+    {
+      "from": 115,
+      "to": 87
+    },
+    {
+      "from": 115,
+      "to": 113
+    },
+    {
+      "from": 116,
+      "to": 27
+    },
+    {
+      "from": 116,
+      "to": 58
+    },
+    {
+      "from": 116,
+      "to": 115
+    },
+    {
+      "from": 117,
+      "to": 19
+    },
+    {
+      "from": 117,
+      "to": 33
+    },
+    {
+      "from": 117,
+      "to": 64
+    },
+    {
+      "from": 117,
+      "to": 84
+    },
+    {
+      "from": 118,
+      "to": 86
+    },
+    {
+      "from": 118,
+      "to": 117
+    },
+    {
+      "from": 119,
+      "to": 106
+    },
+    {
+      "from": 119,
+      "to": 118
+    },
+    {
+      "from": 120,
+      "to": 84
+    },
+    {
+      "from": 120,
+      "to": 118
+    },
+    {
+      "from": 121,
+      "to": 65
+    },
+    {
+      "from": 121,
+      "to": 118
+    },
+    {
+      "from": 122,
+      "to": 25
+    },
+    {
+      "from": 122,
+      "to": 64
+    },
+    {
+      "from": 122,
+      "to": 85
+    },
+    {
+      "from": 122,
+      "to": 117
+    },
+    {
+      "from": 123,
+      "to": 46
+    },
+    {
+      "from": 123,
+      "to": 122
+    },
+    {
+      "from": 124,
+      "to": 25
+    },
+    {
+      "from": 124,
+      "to": 54
+    },
+    {
+      "from": 124,
+      "to": 57
+    },
+    {
+      "from": 124,
+      "to": 117
+    },
+    {
+      "from": 125,
+      "to": 118
+    },
+    {
+      "from": 125,
+      "to": 124
+    },
+    {
+      "from": 126,
+      "to": 5
+    },
+    {
+      "from": 126,
+      "to": 66
+    },
+    {
+      "from": 127,
+      "to": 41
+    },
+    {
+      "from": 127,
+      "to": 62
+    },
+    {
+      "from": 128,
+      "to": 19
+    },
+    {
+      "from": 128,
+      "to": 36
+    },
+    {
+      "from": 128,
+      "to": 126
+    },
+    {
+      "from": 129,
+      "to": 128
+    },
+    {
+      "from": 130,
+      "to": 126
+    },
+    {
+      "from": 130,
+      "to": 127
+    },
+    {
+      "from": 130,
+      "to": 128
+    },
+    {
+      "from": 130,
+      "to": 129
+    },
+    {
+      "from": 131,
+      "to": 75
+    },
+    {
+      "from": 131,
+      "to": 79
+    },
+    {
+      "from": 131,
+      "to": 121
+    },
+    {
+      "from": 132,
+      "to": 54
+    },
+    {
+      "from": 132,
+      "to": 65
+    },
+    {
+      "from": 132,
+      "to": 75
+    },
+    {
+      "from": 132,
+      "to": 123
+    },
+    {
+      "from": 133,
+      "to": 40
+    },
+    {
+      "from": 133,
+      "to": 81
+    },
+    {
+      "from": 133,
+      "to": 123
+    },
+    {
+      "from": 134,
+      "to": 39
+    },
+    {
+      "from": 134,
+      "to": 114
+    },
+    {
+      "from": 134,
+      "to": 131
+    },
+    {
+      "from": 135,
+      "to": 96
+    },
+    {
+      "from": 135,
+      "to": 101
+    },
+    {
+      "from": 135,
+      "to": 120
+    },
+    {
+      "from": 135,
+      "to": 123
+    },
+    {
+      "from": 136,
+      "to": 108
+    },
+    {
+      "from": 136,
+      "to": 116
+    },
+    {
+      "from": 136,
+      "to": 125
+    },
+    {
+      "from": 136,
+      "to": 130
+    },
+    {
+      "from": 136,
+      "to": 135
+    }
+  ]
+}
